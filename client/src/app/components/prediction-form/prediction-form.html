@@ -1,1 +1,6 @@
-<p>prediction-form works!</p>
+<form class="prediction-form" (ngSubmit)="onSubmit()">
+  <input name="homeScore" type="number" min="0" [(ngModel)]="homeScore" aria-label="Doelpunten thuisploeg">
+  <span>-</span>
+  <input name="awayScore" type="number" min="0" [(ngModel)]="awayScore" aria-label="Doelpunten uitploeg">
+  <button type="submit">Voorspel</button>
+</form>

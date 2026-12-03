@@ -1,12 +1,18 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ApiService } from './services/api.service';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  templateUrl: './app.html'
 })
 export class App {
-  protected readonly title = signal('client');
+  api = inject(ApiService);
+  private router = inject(Router);
+
+  async logout(): Promise<void> {
+    await this.api.logout();
+    this.router.navigateByUrl('/');
+  }
 }

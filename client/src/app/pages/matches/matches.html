@@ -1,1 +1,38 @@
-<p>matches works!</p>
+<h1>Komende matches</h1>
+
+<div class="toolbar">
+  <input name="search" type="search" placeholder="Zoek op team..." [(ngModel)]="search">
+  <span class="muted">{{ filteredMatches.length }} match(es)</span>
+</div>
+
+@if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+}
+@if (successMessage) {
+  <p class="success">{{ successMessage }}</p>
+}
+@if (loading) {
+  <p class="muted">Laden...</p>
+}
+
+<div class="list">
+  @for (match of filteredMatches; track match._id) {
+    <article class="card match">
+      <div>
+        <div class="teams">{{ match.homeTeam.name }} <span class="muted">vs</span> {{ match.awayTeam.name }}</div>
+        <div class="muted">{{ showDate(match.kickoffTime) }}</div>
+      </div>
+      @if (findPrediction(match._id); as prediction) {
+        <div class="badge">Jouw voorspelling: {{ prediction.homeScore }} - {{ prediction.awayScore }}</div>
+      } @else if (isClosed(match)) {
+        <div class="badge closed">Gesloten (match is begonnen)</div>
+      } @else {
+        <app-prediction-form [match]="match" (save)="savePrediction($event)" />
+      }
+    </article>
+  } @empty {
+    @if (!loading) {
+      <p class="muted">Geen matches gevonden.</p>
+    }
+  }
+</div>
