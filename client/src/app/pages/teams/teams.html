@@ -1,0 +1,19 @@
+<h1>Teams</h1>
+
+<div class="toolbar">
+  <input name="search" type="search" placeholder="Zoek op naam of stad..." [(ngModel)]="search">
+  <span class="muted">{{ filteredTeams.length }} team(s)</span>
+</div>
+
+@if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+}
+
+<div class="grid">
+  @for (team of filteredTeams; track team._id) {
+    <article class="card team">
+      <div class="teams">{{ team.name }}</div>
+      <div class="muted">📍 {{ team.city }}</div>
+    </article>
+  }
+</div>

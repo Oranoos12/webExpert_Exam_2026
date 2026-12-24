@@ -1,0 +1,48 @@
+<h1>Mijn voorspellingen</h1>
+
+<div class="toolbar">
+  <select name="filter" [(ngModel)]="filter">
+    <option value="all">Alle</option>
+    <option value="open">Nog open</option>
+    <option value="finished">Afgelopen</option>
+  </select>
+  <span class="muted">Totaal: <b>{{ totalPoints }}</b> punten</span>
+</div>
+
+@if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+}
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Match</th><th>Datum</th><th>Voorspelling</th><th>Uitslag</th><th>Punten</th></tr>
+    </thead>
+    <tbody>
+      @for (prediction of filteredPredictions; track prediction._id) {
+        <tr>
+          <td>{{ prediction.match.homeTeam.name }} - {{ prediction.match.awayTeam.name }}</td>
+          <td>{{ showDate(prediction.match.kickoffTime) }}</td>
+          <td>{{ prediction.homeScore }} - {{ prediction.awayScore }}</td>
+          <td>
+            @if (prediction.match.status === 'finished') {
+              {{ prediction.match.homeScore }} - {{ prediction.match.awayScore }}
+            } @else {
+              <span class="muted">nog niet</span>
+            }
+          </td>
+          <td>
+            @if (prediction.points !== null) {
+              <span class="points">{{ prediction.points }}</span>
+            } @else {
+              <span class="muted">-</span>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+@if (filteredPredictions.length === 0) {
+  <p class="muted">Geen voorspellingen.</p>
+}
