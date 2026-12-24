@@ -1,0 +1,33 @@
+<h1>Klassement</h1>
+
+@if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+}
+
+@if (ranking) {
+  <div class="card highlight">
+    Je staat op plaats <b>{{ ranking.position }}</b> van {{ ranking.totalPlayers }}
+    met <b>{{ ranking.points }}</b> punten.
+  </div>
+}
+
+<div class="toolbar">
+  <input name="search" type="search" placeholder="Zoek speler..." [(ngModel)]="search">
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Plaats</th><th>Speler</th><th>Punten</th></tr>
+    </thead>
+    <tbody>
+      @for (row of filteredRanking; track row.userId) {
+        <tr [class.me]="row.userId === api.user._id">
+          <td>{{ row.position }}</td>
+          <td>{{ row.username }}</td>
+          <td>{{ row.points }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

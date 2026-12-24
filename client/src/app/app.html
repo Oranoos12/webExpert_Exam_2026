@@ -4,6 +4,9 @@
     <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
     @if (api.user.role === 'player') {
       <a routerLink="/matches" routerLinkActive="active">Matches</a>
+      <a routerLink="/teams" routerLinkActive="active">Teams</a>
+      <a routerLink="/predictions" routerLinkActive="active">Mijn voorspellingen</a>
+      <a routerLink="/ranking" routerLinkActive="active">Klassement</a>
     }
   </nav>
   @if (api.user.username) {
